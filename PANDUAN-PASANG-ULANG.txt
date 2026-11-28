@@ -1,0 +1,30 @@
+PANDUAN PASANG ULANG PORTOFOLIOWEB
+=================================
+
+Paket ini adalah PROYEK LENGKAP, bukan patch. Folder utamanya: portofolioweb/
+Sudah termasuk fitur portfolio, admin workspace, CRM klien, invoice, MySQL,
+chatbot FAQ, Motion/GSAP, dan revisi terbaru header + login admin.
+
+CARA MENGGANTI FOLDER LAMA DENGAN PAKET INI
+1. Hentikan server Next.js dengan Ctrl+C.
+2. Rename folder lama menjadi portofolioweb-backup terlebih dahulu. Jangan langsung
+   hapus sampai website baru berhasil dijalankan.
+3. Extract ZIP ini. Hasilnya harus folder portofolioweb.
+4. Dari folder backup, salin file .env.local ke folder portofolioweb yang baru.
+   File ini tidak disertakan dalam ZIP karena berisi password dan AUTH_SECRET pribadi.
+5. Jika pernah mengunggah gambar sendiri lewat admin, salin juga isi folder
+   public/uploads dari backup ke folder baru/public/uploads.
+6. Database MySQL portofolioweb tetap berada di MySQL/XAMPP, tidak ikut terhapus
+   saat folder proyek diganti. Jangan drop database dan jangan import schema.sql ulang.
+7. Buka terminal pada folder baru, lalu jalankan: npm install
+8. Setelah install selesai, jalankan: npm run dev
+9. Buka http://localhost:3000 dan http://localhost:3000/admin/login
+
+CATATAN
+- Jangan upload .env.local ke GitHub.
+- Jangan hapus folder backup sampai website dan login admin berhasil.
+- Jika package-lock.json belum ada, npm install akan membuatnya.
+- Tidak perlu menjalankan migrasi database lagi jika migrasi bisnis 001 dan 002
+  sebelumnya sudah berhasil dijalankan.
+- Jika migrasi 002 belum pernah dijalankan, import file tersebut sekali saja melalui
+  phpMyAdmin setelah memilih database portofolioweb.

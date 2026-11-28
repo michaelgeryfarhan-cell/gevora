@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env.*.local
+!.env.example
+.DS_Store
+.replica/
+public/uploads/*
+!public/uploads/.gitkeep
+coverage
+
+tsconfig.tsbuildinfo
