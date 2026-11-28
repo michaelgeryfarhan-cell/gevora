@@ -1,8 +1,9 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { getStore } from "@netlify/blobs";
+import { put } from "@vercel/blob";
 import { adminApiGuard } from "@/lib/auth";
 
 const mimeToExt: Record<string, string> = {
@@ -38,32 +39,38 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > 4 * 1024 * 1024) {
       return NextResponse.json(
-        { error: "Ukuran gambar maksimal 5 MB." },
+        { error: "Ukuran gambar maksimal 4 MB." },
         { status: 400 }
       );
     }
 
     const filename = `${randomUUID()}${extension}`;
 
-    // Production: simpan di Netlify Blobs
-    if (process.env.UPLOAD_STORAGE === "netlify-blobs") {
-      const store = getStore("gevora-uploads");
-
-      await store.set(filename, file, {
-        metadata: {
-          contentType: file.type,
-        },
+    // Production: Vercel Blob
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const blob = await put(filename, file, {
+        access: "public",
+        addRandomSuffix: false,
+        contentType: file.type,
       });
 
       return NextResponse.json({
         ok: true,
-        url: `/api/uploads/${filename}`,
+        url: blob.url,
       });
     }
 
-    // Local development: simpan di public/uploads
+    // Jangan gunakan filesystem sementara di production.
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: "Vercel Blob belum dikonfigurasi." },
+        { status: 500 }
+      );
+    }
+
+    // Local development
     const bytes = Buffer.from(await file.arrayBuffer());
 
     const uploadDir = path.join(
