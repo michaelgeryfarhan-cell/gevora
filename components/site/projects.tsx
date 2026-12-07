@@ -1,44 +1,67 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
-import type { Project } from "@/lib/types";
+import { Github } from "lucide-react";
+import type { Project, PublicContent } from "@/lib/types";
 import { SectionHeading } from "./section-heading";
 import { ProjectPreview } from "./project-preview";
 import { useExperience } from "./experience-provider";
 
-export function Projects({ projects }: { projects: Project[] }) {
+export function Projects({ projects, content }: { projects: Project[]; content: PublicContent["projects"] }) {
   const { t, locale } = useExperience();
+  const sortedProjects = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured) || a.display_order - b.display_order);
+
   return (
     <section className="projects-section section-container" id="projects">
-      <SectionHeading eyebrow={t("selectedWork")} title={t("projectsTitle")} description={t("projectsDescription")} />
-      <div className="projects-grid">
-        {projects.map((project, index) => (
-          <motion.article
-            className="project-card"
-            key={project.id}
-            initial={{ opacity: 0, y: 34, scale: 0.975 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: .14 }}
-            transition={{ delay: (index % 3) * .09, type: "spring", stiffness: 135, damping: 18 }}
-            whileHover={{ y: -10, rotateX: 1.8, rotateY: index % 2 === 0 ? -1.5 : 1.5, scale: 1.012 }}
-            whileTap={{ scale: 0.99 }}
-            style={{ transformPerspective: 1100, transformStyle: "preserve-3d" }}
-          >
-            <ProjectPreview project={project} index={index} />
-            <div className="project-card-body">
-              <div className="project-meta"><span>{locale === "en" ? project.category_en || project.category : project.category}</span>{project.featured ? <span className="featured-pill">{locale === "en" ? "FEATURED" : "UNGGULAN"}</span> : null}</div>
-              <h3>{locale === "en" ? project.title_en || project.title : project.title}</h3>
-              <p>{locale === "en" ? project.description_en || project.description : project.description}</p>
-              <div className="project-actions">
-                {project.repo_url ? <a href={project.repo_url} className="project-button project-button-muted" target="_blank" rel="noreferrer"><Github size={13} /> {locale === "en" ? "Code" : "Kode"}</a> : null}
-                {project.project_url ? <a href={project.project_url} className="project-button project-button-primary" target="_blank" rel="noreferrer">{locale === "en" ? "Live Demo" : "Lihat Demo"} <ExternalLink size={12} /></a> : <span className="project-button project-button-muted">{t("selectedWork")}</span>}
-              </div>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-      <div className="projects-bottom"><a href="/chat" className="button-primary">{t("startProject")} <ArrowUpRight size={15} /></a></div>
+      <SectionHeading
+        eyebrow={content.eyebrow[locale]}
+        title={content.title[locale]}
+        description={content.description[locale]}
+      />
+      {sortedProjects.length > 0 ? (
+        <div className="projects-grid">
+          {sortedProjects.map((project, index) => {
+            const isPersonal = /personal|latihan|concept|konsep/i.test(project.category);
+            return (
+              <motion.article
+                className="project-card"
+                key={project.id}
+                initial={{ opacity: 0, y: 34, scale: 0.975 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: .14 }}
+                transition={{ delay: (index % 2) * .09, type: "spring", stiffness: 135, damping: 18 }}
+                whileHover={{ y: -8, rotateX: 1.2, rotateY: index % 2 === 0 ? -1 : 1, scale: 1.008 }}
+                whileTap={{ scale: 0.99 }}
+                style={{ transformPerspective: 1100, transformStyle: "preserve-3d" }}
+              >
+                <ProjectPreview project={project} />
+                <div className="project-card-body">
+                  <div className="project-meta">
+                    <span>{locale === "en" ? project.category_en || project.category : project.category}</span>
+                    {isPersonal ? <span className="project-type-pill">{locale === "en" ? "PERSONAL PROJECT" : "PROYEK PERSONAL"}</span> : project.featured ? <span className="featured-pill">{locale === "en" ? "FEATURED" : "SOROTAN"}</span> : null}
+                  </div>
+                  <h3>{locale === "en" ? project.title_en || project.title : project.title}</h3>
+                  <p>{locale === "en" ? project.description_en || project.description : project.description}</p>
+                  {(project.repo_url || project.project_url) ? (
+                    <div className="project-actions">
+                      {project.repo_url ? <a href={project.repo_url} className="project-button project-button-muted" target="_blank" rel="noreferrer"><Github size={13} /> {locale === "en" ? "Source code" : "Kode"}</a> : null}
+                      {project.project_url ? <a href={project.project_url} className="project-button project-button-primary" target="_blank" rel="noreferrer">{locale === "en" ? "Live preview" : "Lihat demo"}</a> : null}
+                    </div>
+                  ) : (
+                    <div className="project-no-link">{locale === "en" ? "Project details available on request" : "Detail proyek dapat dibahas saat konsultasi"}</div>
+                  )}
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="projects-empty">
+          <p>{locale === "en" ? "The project showcase is being prepared." : "Showcase proyek sedang disiapkan."}</p>
+          <a href="/chat">{locale === "en" ? "Discuss a project together" : "Diskusikan proyek bersama"}</a>
+        </div>
+      )}
+      <div className="projects-bottom"><a href="/chat" className="button-primary">{t("startProject")}</a></div>
     </section>
   );
 }

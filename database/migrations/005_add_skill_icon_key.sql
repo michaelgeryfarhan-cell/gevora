@@ -1,0 +1,4 @@
+USE portofolioweb;
+
+ALTER TABLE skills
+ADD COLUMN IF NOT EXISTS icon_key VARCHAR(40) NULL DEFAULT NULL AFTER category;

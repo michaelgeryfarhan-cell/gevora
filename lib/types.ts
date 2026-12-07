@@ -1,3 +1,54 @@
+
+export type LocalizedCopy = { id: string; en: string };
+export type FontPreset = "inter" | "system" | "arial" | "georgia";
+export type PublicSectionCopy = {
+  eyebrow: LocalizedCopy;
+  title: LocalizedCopy;
+  description: LocalizedCopy;
+};
+export type PublicContent = {
+  typography: { headingFont: FontPreset; bodyFont: FontPreset };
+  hero: {
+    eyebrow: LocalizedCopy;
+    headlineLead: LocalizedCopy;
+    headlineAccent: LocalizedCopy;
+    headlineEnding: LocalizedCopy;
+    primaryCta: LocalizedCopy;
+    secondaryCta: LocalizedCopy;
+    proofPoints: { id: string[]; en: string[] };
+  };
+  projects: PublicSectionCopy;
+  services: PublicSectionCopy & {
+    footnote: LocalizedCopy;
+    cardCta: LocalizedCopy;
+    items: Array<{
+      slug: string;
+      title: LocalizedCopy;
+      audience: LocalizedCopy;
+      description: LocalizedCopy;
+      points: { id: string[]; en: string[] };
+    }>;
+  };
+  about: {
+    eyebrow: LocalizedCopy;
+    principles: Array<{ title: LocalizedCopy; description: LocalizedCopy }>;
+    contactLink: LocalizedCopy;
+  };
+  skills: PublicSectionCopy;
+  process: PublicSectionCopy & {
+    steps: Array<{ title: LocalizedCopy; description: LocalizedCopy }>;
+  };
+  footer: { text: LocalizedCopy };
+  contact: PublicSectionCopy & {
+    cardTitle: LocalizedCopy;
+    cardBody: LocalizedCopy;
+    whatsappCta: LocalizedCopy;
+    emailCta: LocalizedCopy;
+    briefCta: LocalizedCopy;
+  };
+  seo: { title: LocalizedCopy; description: LocalizedCopy };
+};
+
 export type SocialLinks = {
   instagram_url: string;
   github_url: string;
@@ -14,15 +65,11 @@ export type SiteSettings = {
   about_title: string;
   about_title_en: string;
   about_description: string;
-  education_stat: string;
-  experience_stat: string;
-  projects_stat: string;
   location: string;
   contact_email: string;
   whatsapp_number: string;
   hero_description_en: string;
   about_description_en: string;
-  cv_url: string;
   profile_image_url: string;
   about_image_url: string;
   contact_image_url: string;
@@ -31,14 +78,14 @@ export type SiteSettings = {
   github_url: string;
   linkedin_url: string;
   youtube_url: string;
+  public_content: PublicContent;
 };
 
 export type Skill = {
   id: number;
   name: string;
   category: string;
-  proficiency: number;
-  color: string;
+  icon_key: string | null;
   display_order: number;
 };
 
@@ -79,7 +126,6 @@ export type PortfolioData = {
   settings: SiteSettings;
   skills: Skill[];
   projects: Project[];
-  pricing: PricePackage[];
 };
 
 export type AdminUser = {

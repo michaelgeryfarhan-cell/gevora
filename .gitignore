@@ -12,3 +12,8 @@ public/uploads/*
 coverage
 
 tsconfig.tsbuildinfo
+
+# Vercel local configuration
+.vercel/
+.vercel
+.env*

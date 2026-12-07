@@ -1,51 +1,44 @@
 import type { PortfolioData, Project, SiteSettings, Skill } from "@/lib/types";
+import { defaultPublicContent } from "@/lib/public-content";
 
 export const defaultSettings: SiteSettings = {
   site_name: "GEVORA",
   owner_name: "GEVORA",
-  job_title: "Full Stack Developer & UI Designer",
+  job_title: "Web Developer & UI Designer",
   hero_greeting: "Hi, I'm",
-  hero_description: "Saya membangun website modern, responsif, dan interaktif dengan perhatian pada detail, performa, serta pengalaman pengguna. Mari wujudkan ide digital Anda menjadi produk yang berfungsi dengan baik.",
-  about_title: "Tentang Saya",
-  about_title_en: "About Me",
-  about_description: "Saya adalah developer yang senang mengubah ide menjadi pengalaman digital yang rapi, cepat, dan mudah digunakan. Saya menggabungkan pengembangan front-end, back-end, dan desain antarmuka untuk membuat solusi yang benar-benar membantu bisnis berkembang.",
-  education_stat: "5+",
-  experience_stat: "10+",
-  projects_stat: "100+",
+  hero_description: "Saya membantu bisnis dan brand membangun website yang responsif, mudah digunakan, dan disusun sesuai tujuan. Mulai dari landing page hingga aplikasi web dengan fitur dan dashboard sesuai kebutuhan.",
+  about_title: "Kerja bareng yang jelas sejak percakapan pertama.",
+  about_title_en: "A clear process, from the first conversation.",
+  about_description: "Saya berfokus pada pembuatan website dengan struktur informasi yang jelas, tampilan responsif, dan alur yang mudah dipahami. Setiap proyek dimulai dengan memahami kebutuhan, menyepakati ruang lingkup, lalu membangun dan meninjau hasilnya bersama.",
   location: "Indonesia",
-  contact_email: "hello@example.com",
+  contact_email: "",
   whatsapp_number: "",
-  hero_description_en: "I build modern, responsive, and interactive websites with attention to detail, performance, and user experience. Let’s turn your digital idea into a product that works beautifully.",
-  about_description_en: "I enjoy turning ideas into polished, fast, and easy-to-use digital experiences. I combine front-end, back-end, and interface design to create solutions that help businesses grow.",
-  cv_url: "",
+  hero_description_en: "I help businesses and brands build responsive, easy-to-use websites shaped around their goals—from landing pages to web applications with the features and dashboard they need.",
+  about_description_en: "I focus on websites with clear information structure, responsive layouts, and intuitive flows. Each project starts with understanding the requirements, agreeing on the scope, then building and reviewing the result together.",
   profile_image_url: "/images/profile.png",
   about_image_url: "",
   contact_image_url: "",
   footer_text: "Crafted with focus, curiosity, and a little orange energy.",
-  instagram_url: "https://instagram.com/",
-  github_url: "https://github.com/",
-  linkedin_url: "https://linkedin.com/",
-  youtube_url: "https://youtube.com/",
+  instagram_url: "",
+  github_url: "",
+  linkedin_url: "",
+  youtube_url: "",
+  public_content: defaultPublicContent,
 };
 
 export const defaultSkills: Skill[] = [
-  { id: 1, name: "Laravel", category: "Backend", proficiency: 95, color: "#ff7b36", display_order: 1 },
-  { id: 2, name: "Framer Motion", category: "Animation", proficiency: 88, color: "#b95cff", display_order: 2 },
-  { id: 3, name: "Vue", category: "Frontend", proficiency: 90, color: "#41b883", display_order: 3 },
-  { id: 4, name: "React", category: "Frontend", proficiency: 92, color: "#61dafb", display_order: 4 },
-  { id: 5, name: "Tailwind CSS", category: "Styling", proficiency: 94, color: "#22c5d8", display_order: 5 },
-  { id: 6, name: "Firebase", category: "Backend", proficiency: 84, color: "#ffca28", display_order: 6 },
-  { id: 7, name: "Python", category: "Programming", proficiency: 82, color: "#28b98b", display_order: 7 },
-  { id: 8, name: "Vite", category: "Tooling", proficiency: 89, color: "#bd65ed", display_order: 8 },
+  { id: 1, name: "Next.js", category: "Framework", icon_key: null, display_order: 1 },
+  { id: 2, name: "React", category: "Frontend", icon_key: null, display_order: 2 },
+  { id: 3, name: "TypeScript", category: "Language", icon_key: null, display_order: 3 },
+  { id: 4, name: "Tailwind CSS", category: "Styling", icon_key: null, display_order: 4 },
+  { id: 5, name: "MySQL", category: "Database", icon_key: null, display_order: 5 },
+  { id: 6, name: "GSAP & Motion", category: "Animation", icon_key: null, display_order: 6 },
+  { id: 7, name: "Git & GitHub", category: "Workflow", icon_key: null, display_order: 7 },
 ];
 
 export const defaultProjects: Project[] = [
-  { id: 1, title: "E-Commerce Platform", title_en: "E-Commerce Platform", slug: "e-commerce-platform", description: "Platform belanja online dengan katalog produk dan checkout yang ringkas.", description_en: "An online store with a product catalog and a streamlined checkout flow.", category: "Web App", category_en: "Web App", cover_image: "", project_url: "", repo_url: "", featured: 1, display_order: 1 },
-  { id: 2, title: "Fitness Tracker App", title_en: "Fitness Tracker App", slug: "fitness-tracker-app", description: "Dashboard aktivitas dan progres kebugaran dengan visualisasi data.", description_en: "An activity and fitness progress dashboard with clear data visualizations.", category: "Mobile App", category_en: "Mobile App", cover_image: "", project_url: "", repo_url: "", featured: 0, display_order: 2 },
-  { id: 3, title: "AI Content Generator", title_en: "AI Content Generator", slug: "ai-content-generator", description: "Workspace untuk menyusun ide, draft, dan kalender konten.", description_en: "A workspace for organizing ideas, drafts, and a content calendar.", category: "AI Tool", category_en: "AI Tool", cover_image: "", project_url: "", repo_url: "", featured: 1, display_order: 3 },
-  { id: 4, title: "Crypto Dashboard", title_en: "Crypto Dashboard", slug: "crypto-dashboard", description: "Dashboard market dengan ringkasan aset dan perubahan harga.", description_en: "A market dashboard with asset summaries and price movements.", category: "Dashboard", category_en: "Dashboard", cover_image: "", project_url: "", repo_url: "", featured: 0, display_order: 4 },
-  { id: 5, title: "Task Management", title_en: "Task Management", slug: "task-management", description: "Manajemen pekerjaan dengan status, prioritas, dan kolaborasi tim.", description_en: "A task manager for tracking status, priorities, and team collaboration.", category: "Productivity", category_en: "Productivity", cover_image: "", project_url: "", repo_url: "", featured: 0, display_order: 5 },
-  { id: 6, title: "Real Estate Platform", title_en: "Real Estate Platform", slug: "real-estate-platform", description: "Katalog properti dengan pencarian, filter, dan detail listing.", description_en: "A property catalog with search, filters, and detailed listings.", category: "Web App", category_en: "Web App", cover_image: "", project_url: "", repo_url: "", featured: 0, display_order: 6 },
+  { id: 1, title: "KICKS", title_en: "KICKS", slug: "kicks", description: "Proyek personal untuk latihan desain antarmuka dan pengembangan web. Detail fitur dan hasil akhirnya dapat dilihat melalui materi proyek yang tersedia.", description_en: "A personal project for practicing interface design and web development. Specific features and outcomes are shown through the available project materials.", category: "Proyek Personal", category_en: "Personal Project", cover_image: "", project_url: "", repo_url: "", featured: 1, display_order: 1 },
+  { id: 2, title: "RE:PHONE", title_en: "RE:PHONE", slug: "re-phone", description: "Proyek personal untuk latihan menyusun pengalaman pengguna dan mengimplementasikan website. Detail fitur dan hasil akhirnya dapat dilihat melalui materi proyek yang tersedia.", description_en: "A personal project for practicing user experience and implementing a website. Specific features and outcomes are shown through the available project materials.", category: "Proyek Personal", category_en: "Personal Project", cover_image: "", project_url: "", repo_url: "", featured: 0, display_order: 2 },
 ];
 
 export const defaultPricing = [
@@ -59,5 +52,4 @@ export const defaultPortfolio: PortfolioData = {
   settings: defaultSettings,
   skills: defaultSkills,
   projects: defaultProjects,
-  pricing: defaultPricing,
 };

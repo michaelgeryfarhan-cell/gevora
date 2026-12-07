@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, CreditCard, FileText, FolderKanban, Gauge, LogOut, Mail, Menu, Settings2, Sparkles, Users, X, Contact } from "lucide-react";
+import { ArrowUpRight, FileText, FolderKanban, Gauge, LogOut, Mail, Menu, Settings2, Sparkles, Users, X, Contact } from "lucide-react";
 import type { AdminUser } from "@/lib/types";
 
 type NavigationItem = { section: string } | { href: string; label: string; Icon: typeof Gauge; ownerOnly?: boolean };
@@ -15,7 +15,6 @@ const navigation: NavigationItem[] = [
   { section: "BUSINESS" },
   { href: "/admin/invoices", label: "Invoices", Icon: FileText },
   { href: "/admin/clients", label: "Clients", Icon: Contact },
-  { href: "/admin/pricing", label: "Service pricing", Icon: CreditCard },
   { href: "/admin/messages", label: "Client inquiries", Icon: Mail },
   { section: "PORTFOLIO" },
   { href: "/admin/projects", label: "Projects", Icon: FolderKanban },
@@ -28,7 +27,6 @@ const pageDescriptions: Record<string, string> = {
   "/admin": "Ringkasan bisnis, pembayaran, dan aktivitas terbaru.",
   "/admin/invoices": "Buat tagihan, pantau pembayaran, dan kirim dokumen ke klien.",
   "/admin/clients": "Kelola kontak dan hubungan dengan klien Anda.",
-  "/admin/pricing": "Kelola layanan dan harga yang tampil di website publik.",
   "/admin/messages": "Kelola pesan dan pertanyaan dari calon klien.",
   "/admin/projects": "Atur karya yang ditampilkan kepada calon klien.",
   "/admin/skills": "Perbarui teknologi dan kemampuan profesional.",

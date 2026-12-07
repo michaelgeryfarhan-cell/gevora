@@ -4,27 +4,61 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useExperience } from "./experience-provider";
+import type { LocalizedCopy } from "@/lib/types";
 
 const links = [
   { href: "/#home", key: "home" },
-  { href: "/#about", key: "about" },
-  { href: "/#skills", key: "skills" },
   { href: "/#projects", key: "projects" },
   { href: "/#services", key: "services" },
+  { href: "/#process", key: "process" },
+  { href: "/#about", key: "about" },
   { href: "/#contact", key: "contact" },
 ];
 
-export function SiteHeader({ siteName }: { siteName: string }) {
+export function SiteHeader({ siteName, primaryCta }: { siteName: string; primaryCta: LocalizedCopy }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { locale, setLocale, theme, toggleTheme, t } = useExperience();
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 18);
-    update();
+    let lastY = Math.max(window.scrollY, 0);
+    let lastDirection = 0;
+    let distanceInDirection = 0;
+
+    const update = () => {
+      const currentY = Math.max(window.scrollY, 0);
+      const delta = currentY - lastY;
+
+      if (Math.abs(delta) < 1) return;
+
+      const direction = delta > 0 ? 1 : -1;
+      if (direction !== lastDirection) {
+        lastDirection = direction;
+        distanceInDirection = 0;
+      }
+      distanceInDirection += Math.abs(delta);
+
+      setScrolled(currentY > 18);
+
+      if (open) {
+        setHidden(false);
+        distanceInDirection = 0;
+      } else if (currentY <= 72) {
+        setHidden(false);
+        distanceInDirection = 0;
+      } else if (distanceInDirection >= 10) {
+        setHidden(direction === 1);
+        distanceInDirection = 0;
+      }
+
+      lastY = currentY;
+    };
+
+    setScrolled(window.scrollY > 18);
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -66,8 +100,13 @@ export function SiteHeader({ siteName }: { siteName: string }) {
     setOpen(false);
   }
 
+  function toggleMenu() {
+    setHidden(false);
+    setOpen((value) => !value);
+  }
+
   return (
-    <header className={`site-header-wrap${scrolled ? " is-scrolled" : ""}${open ? " menu-open" : ""}`}>
+    <header className={`site-header-wrap${scrolled ? " is-scrolled" : ""}${hidden && !open ? " is-hidden" : ""}${open ? " menu-open" : ""}`}>
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/#home" className="brand-mark" onClick={closeMenu}>{siteName}</Link>
         <div className="desktop-nav-links">
@@ -75,8 +114,8 @@ export function SiteHeader({ siteName }: { siteName: string }) {
         </div>
         <div className="nav-actions">
           <div className="desktop-experience-controls">{controls}</div>
-          <Link className="nav-hire" href="/chat">{t("startProject")} <span>↗</span></Link>
-          <button className="mobile-menu-button" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-site-menu">
+          <Link className="nav-hire" href="/chat">{primaryCta[locale]}</Link>
+          <button className="mobile-menu-button" type="button" onClick={toggleMenu} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-site-menu">
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -85,7 +124,7 @@ export function SiteHeader({ siteName }: { siteName: string }) {
         <div className="mobile-nav-panel" id="mobile-site-menu">
           {links.map((link) => <Link href={link.href} key={link.href} onClick={closeMenu}>{t(link.key)}</Link>)}
           <div className="mobile-experience-controls">{controls}</div>
-          <Link href="/chat" className="mobile-nav-cta" onClick={closeMenu}>{t("startProject")} <span>↗</span></Link>
+          <Link href="/chat" className="mobile-nav-cta" onClick={closeMenu}>{primaryCta[locale]}</Link>
         </div>
       ) : null}
     </header>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import type { PricePackage } from "@/lib/types";
 import { SectionHeading } from "./section-heading";
 import { useExperience } from "./experience-provider";
@@ -37,7 +37,7 @@ export function Pricing({ packages }: { packages: PricePackage[] }) {
               <div className="pricing-feature-label">{t("included")}</div>
               <ul>{features.map((feature) => <motion.li key={feature} initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 + .14, duration: .35 }}><Check size={15} /> <span>{feature}</span></motion.li>)}</ul>
               <Link className={item.featured ? "button-primary pricing-cta" : "button-outline pricing-cta"} href={`/chat?package=${encodeURIComponent(item.slug)}`}>
-                {locale === "en" ? t("choosePackage") : item.cta_label || t("choosePackage")} <ArrowUpRight size={15} />
+                {locale === "en" ? t("choosePackage") : item.cta_label || t("choosePackage")}
               </Link>
             </motion.article>
           );
